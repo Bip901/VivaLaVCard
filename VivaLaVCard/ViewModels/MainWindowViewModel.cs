@@ -167,7 +167,9 @@ public sealed class MainWindowViewModel : ViewModelBase
             filteredContactEnumerable = filteredContactEnumerable.Where(contact => contact.MatchesSearch(searchQuery));
         }
         FilteredFiles = filteredFilesEnumerable.ToArray();
-        FilteredContacts = filteredContactEnumerable.ToArray();
+        ContactViewModel[] filteredContactsArr = filteredContactEnumerable.ToArray();
+        filteredContactsArr.Sort();
+        FilteredContacts = filteredContactsArr;
         OnPropertyChanged(nameof(FilteredFiles));
         OnPropertyChanged(nameof(FilteredContacts));
         OnPropertyChanged(nameof(ContactCountLabel));

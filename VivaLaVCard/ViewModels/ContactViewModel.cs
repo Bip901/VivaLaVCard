@@ -7,7 +7,7 @@ using FolkerKinzel.VCards.Models.Properties;
 
 namespace VivaLaVCard.ViewModels;
 
-public sealed partial class ContactViewModel : ViewModelBase
+public sealed partial class ContactViewModel : ViewModelBase, IComparable<ContactViewModel>
 {
     public static ContactViewModel FromVCard(VCard vCard, ContactViewModelIndex? contactViewModelIndex = null)
     {
@@ -83,5 +83,14 @@ public sealed partial class ContactViewModel : ViewModelBase
         return properties.Any(prop =>
             prop != null && prop.Value.Contains(query, StringComparison.CurrentCultureIgnoreCase)
         );
+    }
+
+    public int CompareTo(ContactViewModel? other)
+    {
+        if (other is null)
+        {
+            return -1;
+        }
+        return DisplayName.CompareTo(other.DisplayName);
     }
 }
