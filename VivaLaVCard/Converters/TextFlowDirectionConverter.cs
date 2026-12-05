@@ -19,21 +19,25 @@ public class TextFlowDirectionConverter : IValueConverter
 
     private static FlowDirection Convert(object? value, object? parameter)
     {
-        if (value is string text && new CodepointEnumerator(text).MoveNext(out Codepoint firstCodepoint))
+        if (value is string text)
         {
-            switch (firstCodepoint.BiDiClass)
+            CodepointEnumerator codepointEnumerator = new(text);
+            while (codepointEnumerator.MoveNext(out Codepoint codepoint))
             {
-                case BidiClass.RightToLeft:
-                case BidiClass.ArabicLetter:
-                case BidiClass.ArabicNumber:
-                case BidiClass.RightToLeftOverride:
-                    //Strong right-to-left preference
-                    return FlowDirection.RightToLeft;
-                case BidiClass.LeftToRight:
-                case BidiClass.LeftToRightOverride:
-                    //Strong left-to-right preference
-                    return FlowDirection.LeftToRight;
-                //default: No strong preference, use the default flow direction
+                switch (codepoint.BiDiClass)
+                {
+                    case BidiClass.RightToLeft:
+                    case BidiClass.ArabicLetter:
+                    case BidiClass.ArabicNumber:
+                    case BidiClass.RightToLeftOverride:
+                        //Strong right-to-left preference
+                        return FlowDirection.RightToLeft;
+                    case BidiClass.LeftToRight:
+                    case BidiClass.LeftToRightOverride:
+                        //Strong left-to-right preference
+                        return FlowDirection.LeftToRight;
+                    //default: No strong preference, continue
+                }
             }
         }
         if (!Enum.TryParse(parameter?.ToString(), out FlowDirection defaultFlowDirection))

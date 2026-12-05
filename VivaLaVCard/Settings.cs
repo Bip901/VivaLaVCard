@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.IO;
 using System.Text.Json.Serialization;
 using Avalonia;
@@ -26,7 +27,16 @@ public class Settings
         Dark,
     }
 
+    public enum LanguageEnum
+    {
+        FollowSystem = 0,
+        EnglishUS,
+        Hebrew,
+    }
+
     public ThemeEnum Theme { get; set; } = ThemeEnum.FollowSystem;
+
+    public LanguageEnum Language { get; set; } = LanguageEnum.FollowSystem;
 
     public MapsProvider MapsProvider { get; set; } = MapsProvider.OpenStreetMap;
 
@@ -69,6 +79,28 @@ public class Settings
                 ThemeEnum.Dark => ThemeVariant.Dark,
                 _ => ThemeVariant.Default,
             };
+        // Deliberately not apply language because it only affects newly created views. Do it only on startup.
+    }
+
+    public void ApplyLanguage()
+    {
+        string newLangCode;
+        switch (Language)
+        {
+            default:
+            case LanguageEnum.FollowSystem:
+                // Leave it be
+                return;
+            case LanguageEnum.EnglishUS:
+                newLangCode = "en";
+                break;
+            case LanguageEnum.Hebrew:
+                newLangCode = "he";
+                break;
+        }
+        CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(
+            newLangCode
+        );
     }
 
     public void Save()

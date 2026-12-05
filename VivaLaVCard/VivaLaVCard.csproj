@@ -39,7 +39,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <JsonResource Update="resources\Strings.resj">
+    <JsonResource Update="resources\Strings*.resj">
       <AccessModifier>Public</AccessModifier>
     </JsonResource>
   </ItemGroup>

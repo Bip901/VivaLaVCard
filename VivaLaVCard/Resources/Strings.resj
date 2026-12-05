@@ -17,7 +17,8 @@
     "settings_tooltip": "Settings",
     "invalid_file_desc": "Failed loading vCard file {0}. Reason: {1}",
     "remove_file_tooltip": "Remove file from list",
-    "remove_all_files_tooltip": "Remove all files",
+    "remove_all_files_tooltip": "Remove all files",
+
     "resize_sidebar_tooltip": "Resize sidebar",
     "vcard_files_filter": "vCard files (*.vcf)",
     "all_files_filter": "All files (*.*)",
@@ -95,6 +96,12 @@
     "startup_paths": "Startup paths",
     "add_startup_file_tooltip": "Add startup file",
     "add_startup_folder_tooltip": "Add startup folder",
-    "remove_startup_path_tooltip": "Remove selected startup path"
+    "remove_startup_path_tooltip": "Remove selected startup path",
+    "language": "Language",
+    "language_follow_system": "Follow system setting",
+    "language_english_us": "English (US)",
+    "language_hebrew": "Hebrew",
+    "language_restart_required_tip": "Re-open this app to apply the new language.",
+    "save_and_close": "Save & Close"
   }
 }

@@ -10,6 +10,7 @@
             Orientation="Vertical"
             Spacing="8">
             <TextBlock Classes="h1" Text="{x:Static res:Strings.settings_title}" Margin="0 0 0 8" />
+
             <TextBlock Text="{x:Static res:Strings.theme}" Classes="h2" />
             <ComboBox
                 x:Name="ThemeComboBox"
@@ -18,6 +19,16 @@
                 <ComboBoxItem Content="{x:Static res:Strings.theme_light}" />
                 <ComboBoxItem Content="{x:Static res:Strings.theme_dark}" />
             </ComboBox>
+
+            <TextBlock Text="{x:Static res:Strings.language}" Classes="h2" />
+            <ComboBox
+                x:Name="LanguageComboBox"
+                HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="{x:Static res:Strings.language_follow_system}" />
+                <ComboBoxItem Content="{x:Static res:Strings.language_english_us}" />
+                <ComboBoxItem Content="{x:Static res:Strings.language_hebrew}" />
+            </ComboBox>
+            <TextBlock Text="{x:Static res:Strings.language_restart_required_tip}" Classes="hint" x:Name="TextLanguageRestartRequired" IsVisible="False" />
 
             <TextBlock Text="{x:Static res:Strings.startup_paths}" Classes="h2" Margin="0 8 0 0"/>
             <ListBox
@@ -69,6 +80,11 @@
                 Margin="16 0 0 0"
                 Text="{x:Static res:Strings.maps_search_url_hint}"
                 TextWrapping="Wrap" />
+
+            <Button Content="{x:Static res:Strings.save_and_close}"
+                    HorizontalAlignment="Stretch"
+                    Margin="0 8 0 0"
+                    Click="ButtonSaveAndClose_Click" />
         </StackPanel>
     </ScrollViewer>
 </dialogs:BaseDialog>

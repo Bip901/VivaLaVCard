@@ -15,6 +15,7 @@ public partial class App : Application
 
     public override void Initialize()
     {
+        Settings.Instance.ApplyLanguage();
         AvaloniaXamlLoader.Load(this);
     }
 

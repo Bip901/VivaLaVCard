@@ -19,6 +19,7 @@ public partial class SettingsDialog : BaseDialog
         InitializeComponent();
         StartupPathsListBox.ItemsSource = startupPaths;
         LoadSettings();
+        LanguageComboBox.SelectionChanged += (s, e) => TextLanguageRestartRequired.IsVisible = true;
         ThemeComboBox.SelectionChanged += ThemeComboBox_SelectionChanged;
         MapsProviderComboBox.SelectionChanged += (s, e) =>
         {
@@ -30,8 +31,7 @@ public partial class SettingsDialog : BaseDialog
     {
         Settings settings = Settings.Instance;
         ThemeComboBox.SelectedIndex = (int)settings.Theme;
-        MapsProviderComboBox.SelectedIndex = (int)settings.MapsProvider;
-        UpdateMapsSearchUrlTextBox();
+        LanguageComboBox.SelectedIndex = (int)settings.Language;
         startupPaths.Clear();
         if (settings.StartupPaths != null)
         {
@@ -40,17 +40,20 @@ public partial class SettingsDialog : BaseDialog
                 startupPaths.Add(path);
             }
         }
+        MapsProviderComboBox.SelectedIndex = (int)settings.MapsProvider;
+        UpdateMapsSearchUrlTextBox();
     }
 
     private void SaveSettings()
     {
         Settings settings = Settings.Instance;
         settings.Theme = (Settings.ThemeEnum)ThemeComboBox.SelectedIndex;
+        settings.Language = (Settings.LanguageEnum)LanguageComboBox.SelectedIndex;
+        settings.StartupPaths = startupPaths.Count > 0 ? startupPaths.ToArray() : null;
+        settings.Save();
         MapsProvider mapsProvider = (MapsProvider)MapsProviderComboBox.SelectedIndex;
         settings.MapsProvider = mapsProvider;
         settings.CustomMapsSearchUrl = mapsProvider == MapsProvider.Custom ? MapsSearchUrlTextBox.Text : null;
-        settings.StartupPaths = startupPaths.Count > 0 ? startupPaths.ToArray() : null;
-        settings.Save();
     }
 
     private void UpdateMapsSearchUrlTextBox()
@@ -129,5 +132,10 @@ public partial class SettingsDialog : BaseDialog
     {
         SaveSettings();
         return base.OnClosing();
+    }
+
+    private void ButtonSaveAndClose_Click(object? sender, RoutedEventArgs e)
+    {
+        Close();
     }
 }
